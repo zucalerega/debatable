@@ -11,8 +11,12 @@ https://docs.djangoproject.com/en/2.1/ref/settings/
 """
 
 import os
-import django_heroku
 import dj_database_url
+
+try:
+    import django_heroku
+except ImportError:  # not installed by requirements-local.txt
+    django_heroku = None
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -93,6 +97,15 @@ DATABASES = {
   }
 }
 
+# Without the hosted database's variables, run locally on a SQLite file.
+# (db.sqlite3 in the repo is corrupted, so a separate file is used.)
+LOCAL = not (os.environ.get('QOVERY_POSTGRESQL_Z8848CD41_PASSWORD') or os.environ.get('DATABASE_URL'))
+if LOCAL:
+    DATABASES['default'] = {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': os.path.join(BASE_DIR, 'local.sqlite3'),
+    }
+
 
 # Password validation
 # https://docs.djangoproject.com/en/2.1/ref/settings/#auth-password-validators
@@ -153,6 +166,9 @@ MEDIA_ROOT=os.path.join(BASE_DIR, 'media')
 MEDIA_URL='/media/'
 
 EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'
+if LOCAL:
+    # Print emails (e.g. password resets) to the terminal instead of sending them
+    EMAIL_BACKEND='django.core.mail.backends.console.EmailBackend'
 EMAIL_HOST='smtp.gmail.com'
 EMAIL_PORT=587
 EMAIL_USE_TLS=True
@@ -161,4 +177,5 @@ EMAIL_HOST_USER='debatableinfo@gmail.com'
 EMAIL_HOST_PASSWORD='ciwjicmnozzhatbs'
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') ##specify static root
-django_heroku.settings(locals())
+if django_heroku:
+    django_heroku.settings(locals())

@@ -13,7 +13,7 @@ class Profile(models.Model):
     respecting = models.IntegerField(blank=True, null=True)
     respectedBy = models.IntegerField(blank=True, null=True)
     active = models.BooleanField(default=False)
-    ideology = models.CharField(max_length=50, default=0)
+    ideology = models.CharField(max_length=50, default='0,0')
     searching = models.BooleanField(default=False)
     room = models.CharField(max_length=32, blank=True, null=True)
     topic = models.CharField(max_length=100, blank=True, null=True)
