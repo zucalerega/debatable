@@ -1,0 +1,8 @@
+# Local development only (SQLite, no Postgres or Heroku packages).
+# Use Python 3.8: Django 3.0 does not run on current Python versions.
+Django~=3.0.5
+django-crispy-forms==1.12.0
+whitenoise==5.3.0
+dj-database-url==0.5.0
+numpy
+pillow

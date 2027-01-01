@@ -42,7 +42,9 @@ def get_resources(topic):
 def resource_list_view(request):
     r_list = []
     for i in ['Healthcare', 'Gun Rights', 'Voting Rights', 'Economic Systems', 'Abortion', "Foreign Policy"]:
-        get_resources(i)
+        # Scraping is disabled along with the bs4/requests imports above, so
+        # only resources already in the database are shown.
+        #get_resources(i)
 
         r_list.append(Resource.objects.filter(type=i))
     context = {'resources': r_list}
